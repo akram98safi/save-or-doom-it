@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #17152b 0%, #090910 55%, #050509 100%);
+    min-height: 100vh;
+  }
+}
+
+/* ---------- Creature Mood Animations ---------- */
+@keyframes creature-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-10px) scale(0.96, 1.05);
+  }
+  50% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+  75% {
+    transform: translateY(-4px) scale(0.99, 1.02);
+  }
+}
+
+@keyframes creature-anxious {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, -2px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translate(3px, 1px) rotate(1.5deg);
+  }
+  60% {
+    transform: translate(-2px, 0) rotate(-1deg);
+  }
+  80% {
+    transform: translate(2px, -1px) rotate(1deg);
+  }
+}
+
+@keyframes creature-panic {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    transform: translate(-5px, -3px) rotate(-3deg) scale(1.02, 0.97);
+  }
+  30% {
+    transform: translate(5px, 2px) rotate(3deg) scale(0.97, 1.03);
+  }
+  45% {
+    transform: translate(-4px, 3px) rotate(-2deg);
+  }
+  60% {
+    transform: translate(4px, -4px) rotate(2deg);
+  }
+  75% {
+    transform: translate(-3px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.42;
+  }
+  25% {
+    transform: scaleX(0.84);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(1.08);
+    opacity: 0.5;
+  }
+  75% {
+    transform: scaleX(0.94);
+    opacity: 0.35;
+  }
+}
+
+@keyframes eyelid-blink {
+  0%, 91%, 100% {
+    transform: scaleY(1);
+  }
+  94%, 96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes pupil-look {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes sweat-drop {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes tear-fall {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(34px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Shield & Status Effects ---------- */
+@keyframes shield-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes shield-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shield-block-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes toxic-bubble {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-95px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* ---------- Global Action FX ---------- */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-10px, -6px) rotate(-0.8deg); }
+  20% { transform: translate(11px, 6px) rotate(0.9deg); }
+  30% { transform: translate(-9px, 8px) rotate(-0.7deg); }
+  40% { transform: translate(9px, -7px) rotate(0.7deg); }
+  50% { transform: translate(-7px, 4px) rotate(-0.5deg); }
+  60% { transform: translate(7px, -5px) rotate(0.5deg); }
+  70% { transform: translate(-4px, 3px) rotate(-0.3deg); }
+  80% { transform: translate(4px, -2px) rotate(0.3deg); }
+  90% { transform: translate(-2px, 1px) rotate(0deg); }
+}
+
+@keyframes fire-rain {
+  0% {
+    transform: translateY(-12vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-45px) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heal-beam {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  20% {
+    opacity: 0.9;
+    transform: scaleX(1.05);
+  }
+  80% {
+    opacity: 0.65;
+    transform: scaleX(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.3);
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    transform: translateY(12px) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.1);
+  }
+  100% {
+    transform: translateY(-96px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes delta-pop {
+  0% {
+    transform: translate(-50%, 8px) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -14px) scale(1.18);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -44px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -68px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat-vignette {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  30% {
+    opacity: 0.3;
+  }
+  45% {
+    opacity: 0.64;
+  }
+  70% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes ghost-ascend {
+  0% {
+    transform: translateY(18px) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  100% {
+    transform: translateY(-150px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes mist-drift {
+  0%, 100% {
+    transform: translateX(-18px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes firefly {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(12px, -18px);
+    opacity: 0.9;
+  }
+}
+
+.anim-creature-healthy {
+  animation: creature-bounce 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-creature-anxious {
+  animation: creature-anxious 1.1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-creature-critical {
+  animation: creature-panic 0.42s linear infinite;
+  transform-origin: center bottom;
+}
+
+.anim-shadow-healthy {
+  animation: shadow-pulse 2.2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.anim-blink {
+  animation: eyelid-blink 4.2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.anim-pupil-look {
+  animation: pupil-look 2.6s ease-in-out infinite;
+}
+
+.anim-sweat {
+  animation: sweat-drop 1.4s ease-in infinite;
+}
+
+.anim-tear {
+  animation: tear-fall 1.1s ease-in infinite;
+}
+
+.anim-shield-pulse {
+  animation: shield-pulse 2.4s ease-in-out infinite;
+}
+
+.anim-shield-spin {
+  animation: shield-spin 9s linear infinite;
+  transform-origin: center center;
+}
+
+.anim-shield-block {
+  animation: shield-block-ripple 0.75s ease-out forwards;
+}
+
+.anim-screen-shake {
+  animation: screen-shake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.anim-heal-beam {
+  animation: heal-beam 1.9s ease-out forwards;
+}
+
+.anim-float-up {
+  animation: float-up-fade 1.6s ease-out forwards;
+}
+
+.anim-delta-pop {
+  animation: delta-pop 1.9s ease-out forwards;
+}
+
+.anim-heartbeat-vignette {
+  animation: heartbeat-vignette 1.15s ease-in-out infinite;
+  background: radial-gradient(circle at center, transparent 42%, rgba(239, 68, 68, 0.48) 88%, rgba(185, 28, 28, 0.8) 100%);
+}
+
+.anim-ghost-ascend {
+  animation: ghost-ascend 2.2s ease-out forwards;
+}
+
+.anim-mist {
+  animation: mist-drift 7s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbars for battle feed */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.25);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}

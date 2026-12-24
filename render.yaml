@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: save-or-doom-it-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: ENABLE_DEV_MODE
+        value: "false"
+      - key: SEASON_COOLDOWN_SECONDS
+        value: "86400"
+      - key: CRYPTO_PROVIDER
+        value: oxapay
+      - key: CORS_ORIGIN
+        sync: false
+      - key: PUBLIC_BACKEND_URL
+        sync: false
+      - key: PUBLIC_FRONTEND_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: OXAPAY_MERCHANT_API_KEY
+        sync: false
+      - key: CRYPTOMUS_MERCHANT_ID
+        sync: false
+      - key: CRYPTOMUS_PAYMENT_KEY
+        sync: false
